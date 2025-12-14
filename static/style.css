@@ -3,7 +3,37 @@ body {
     background-color: #f0f2f5;
     color: #1c1e21;
     margin: 0;
-    padding: 20px;
+    padding-top: 80px; /* Add padding to prevent content from being hidden behind the nav */
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+}
+
+.brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #1877f2;
+}
+
+.auth-links a {
+    margin-left: 15px;
+    text-decoration: none;
+    color: #1877f2;
+    font-weight: bold;
 }
 
 .container {
@@ -62,4 +92,10 @@ h1 {
 
 .post p {
     margin: 0;
+}
+
+.post-author {
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 5px;
 }

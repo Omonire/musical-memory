@@ -7,8 +7,22 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+    <nav>
+        <div class="container nav-container">
+            <span class="brand">Social Feed</span>
+            <div class="auth-links">
+                {% if current_user.is_authenticated %}
+                    <span>Welcome, {{ current_user.username }}!</span>
+                    <a href="{{ url_for('logout') }}">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Login</a>
+                    <a href="{{ url_for('signup') }}">Sign Up</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
     <main class="container">
-        <h1>Social Feed</h1>
+        {% if current_user.is_authenticated %}
         <section class="post-form">
             <form action="/add" method="post">
                 <label for="post-content">What's on your mind?</label>
@@ -16,12 +30,14 @@
                 <button type="submit">Post</button>
             </form>
         </section>
+        {% endif %}
         <section class="posts">
             <h2>Recent Posts</h2>
             {% if posts %}
                 {% for post in posts %}
                     <div class="post">
-                        <p>{{ post }}</p>
+                        <p class="post-author">{{ post.author.username }} says:</p>
+                        <p>{{ post.content }}</p>
                     </div>
                 {% endfor %}
             {% else %}
