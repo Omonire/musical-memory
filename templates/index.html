@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Feed</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>Social Feed</h1>
+        <section class="post-form">
+            <form action="/add" method="post">
+                <label for="post-content">What's on your mind?</label>
+                <textarea id="post-content" name="content" rows="3" required></textarea>
+                <button type="submit">Post</button>
+            </form>
+        </section>
+        <section class="posts">
+            <h2>Recent Posts</h2>
+            {% if posts %}
+                {% for post in posts %}
+                    <div class="post">
+                        <p>{{ post }}</p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No posts yet. Be the first to share something!</p>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>
