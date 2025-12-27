@@ -4,10 +4,10 @@ from wtforms.validators import DataRequired, EqualTo, ValidationError
 from models import User
 
 class RegistrationForm(FlaskForm):
-    username = StringField('Username', validators=[DataRequired()])
-    password = PasswordField('Password', validators=[DataRequired()])
+    username = StringField('Username', validators=[DataRequired()], render_kw={'placeholder': 'Choose a username'})
+    password = PasswordField('Password', validators=[DataRequired()], render_kw={'placeholder': 'Create a password'})
     password2 = PasswordField(
-        'Repeat Password', validators=[DataRequired(), EqualTo('password')])
+        'Repeat Password', validators=[DataRequired(), EqualTo('password')], render_kw={'placeholder': 'Confirm your password'})
     submit = SubmitField('Register')
 
     def validate_username(self, username):
@@ -16,6 +16,6 @@ class RegistrationForm(FlaskForm):
             raise ValidationError('Please use a different username.')
 
 class LoginForm(FlaskForm):
-    username = StringField('Username', validators=[DataRequired()])
-    password = PasswordField('Password', validators=[DataRequired()])
+    username = StringField('Username', validators=[DataRequired()], render_kw={'placeholder': 'Enter your username'})
+    password = PasswordField('Password', validators=[DataRequired()], render_kw={'placeholder': 'Enter your password'})
     submit = SubmitField('Login')
