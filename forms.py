@@ -16,6 +16,6 @@ class RegistrationForm(FlaskForm):
             raise ValidationError('Please use a different username.')
 
 class LoginForm(FlaskForm):
-    username = StringField('Username', validators=[DataRequired()])
-    password = PasswordField('Password', validators=[DataRequired()])
+    username = StringField('Username', validators=[DataRequired()], render_kw={'placeholder': 'Enter your username'})
+    password = PasswordField('Password', validators=[DataRequired()], render_kw={'placeholder': 'Enter your password'})
     submit = SubmitField('Login')
