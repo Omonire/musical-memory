@@ -22,11 +22,18 @@
         </div>
     </nav>
     <main class="container">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash" role="alert">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
         {% if current_user.is_authenticated %}
         <section class="post-form">
             <form action="/add" method="post">
                 <label for="post-content">What's on your mind?</label>
-                <textarea id="post-content" name="content" rows="3" required></textarea>
+                <textarea id="post-content" name="content" rows="3" placeholder="Write your post here..." required></textarea>
                 <button type="submit">Post</button>
             </form>
         </section>
