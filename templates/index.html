@@ -26,10 +26,21 @@
         <section class="post-form">
             <form action="/add" method="post">
                 <label for="post-content">What's on your mind?</label>
-                <textarea id="post-content" name="content" rows="3" required></textarea>
+                <textarea id="post-content" name="content" rows="3" maxlength="280" aria-describedby="char-count" required></textarea>
+                <div id="char-count" class="char-counter" aria-live="polite">0 / 280</div>
                 <button type="submit">Post</button>
             </form>
         </section>
+        <script>
+            const textarea = document.getElementById('post-content');
+            const charCount = document.getElementById('char-count');
+            if (textarea && charCount) {
+                textarea.addEventListener('input', () => {
+                    const length = textarea.value.length;
+                    charCount.textContent = `${length} / 280`;
+                });
+            }
+        </script>
         {% endif %}
         <section class="posts">
             <h2>Recent Posts</h2>

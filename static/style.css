@@ -99,3 +99,10 @@ h1 {
     color: #555;
     margin-bottom: 5px;
 }
+
+.char-counter {
+    font-size: 0.85rem;
+    color: #65676b;
+    text-align: right;
+    margin-bottom: 10px;
+}
