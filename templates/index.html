@@ -26,10 +26,24 @@
         <section class="post-form">
             <form action="/add" method="post">
                 <label for="post-content">What's on your mind?</label>
-                <textarea id="post-content" name="content" rows="3" required></textarea>
+                <textarea id="post-content" name="content" rows="3" required maxlength="280" aria-describedby="char-counter"></textarea>
+                <div id="char-counter" aria-live="polite" style="font-size: 0.85rem; color: #65676b; text-align: right; margin-bottom: 10px;">0 / 280</div>
                 <button type="submit">Post</button>
             </form>
         </section>
+
+        <script>
+            const textarea = document.getElementById('post-content');
+            const counter = document.getElementById('char-counter');
+
+            const updateCounter = () => {
+                const length = textarea.value.length;
+                counter.textContent = `${length} / 280`;
+            };
+
+            textarea.addEventListener('input', updateCounter);
+            updateCounter(); // Initialize on load
+        </script>
         {% endif %}
         <section class="posts">
             <h2>Recent Posts</h2>
